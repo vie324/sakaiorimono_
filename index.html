@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>酒井織物 ─ 本場塩沢のきもの｜特別なご案内</title>
+<meta name="description" content="創業1933年、新潟県南魚沼市塩沢の織元・酒井織物。千二百年の織物の歴史と、本塩沢・塩沢紬の魅力、そして特別なご案内。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600;700&family=Zen+Kaku+Gothic+New:wght@300;400;500&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#10161F;          /* 濃藍・墨 */
+  --indigo:#1A2534;       /* 藍鉄 */
+  --indigo-2:#223047;     /* 藍・面 */
+  --kinari:#EDE9DE;       /* 生成り */
+  --kinari-2:#E3DECF;     /* 生成り・面 */
+  --gold:#C2A25F;         /* 金茶 */
+  --gold-soft:#DCC490;
+  --snow:#F6F4EE;         /* 雪白（暗地の文字） */
+  --mist:#9AA5B5;         /* 白鼠（暗地の淡文字） */
+  --sumi:#272B31;         /* 墨（明地の文字） */
+  --sumi-soft:#5C6068;
+  --line-d:rgba(246,244,238,.14);
+  --line-l:rgba(39,43,49,.16);
+  --serif:"Shippori Mincho","Hiragino Mincho ProN",serif;
+  --goth:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN",sans-serif;
+  --latin:"Cormorant Garamond",serif;
+  --ease:cubic-bezier(.22,.61,.2,1);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--serif);
+  background:var(--ink);
+  color:var(--snow);
+  font-size:15.5px;
+  line-height:2.05;
+  letter-spacing:.05em;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+::selection{background:var(--gold);color:var(--ink)}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+
+/* ── 絣・織り目テクスチャ ─────────────────── */
+.tex-kasuri{position:relative}
+.tex-kasuri::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56'%3E%3Cg fill='none' stroke='%23F6F4EE' stroke-opacity='.05' stroke-width='1'%3E%3Cpath d='M12 8v8M8 12h8'/%3E%3Cpath d='M40 34v8M36 38h8'/%3E%3C/g%3E%3C/svg%3E");
+  opacity:.9;
+}
+.tex-weave{position:relative}
+.tex-weave::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:
+    repeating-linear-gradient(0deg,rgba(255,255,255,.022) 0 1px,transparent 1px 4px),
+    repeating-linear-gradient(90deg,rgba(255,255,255,.016) 0 1px,transparent 1px 4px);
+}
+.sec.light.tex-kasuri::before{
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56'%3E%3Cg fill='none' stroke='%23272B31' stroke-opacity='.06' stroke-width='1'%3E%3Cpath d='M12 8v8M8 12h8'/%3E%3Cpath d='M40 34v8M36 38h8'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* ── 進行の糸（左端） ─────────────────── */
+.thread-rail{position:fixed;left:0;top:0;width:2px;height:100vh;background:rgba(194,162,95,.12);z-index:60}
+.thread-rail i{display:block;width:100%;height:0%;background:linear-gradient(var(--gold-soft),var(--gold));transition:height .15s linear}
+
+/* ── ナビ ─────────────────── */
+.nav{
+  position:fixed;top:0;left:0;right:0;z-index:50;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:18px clamp(20px,4vw,44px);
+  transition:background .5s var(--ease),box-shadow .5s var(--ease),padding .5s var(--ease);
+}
+.nav.is-scrolled{background:rgba(16,22,31,.86);backdrop-filter:blur(10px);box-shadow:0 1px 0 var(--line-d);padding-top:12px;padding-bottom:12px}
+.nav-brand{font-weight:600;letter-spacing:.34em;font-size:15px}
+.nav-brand small{display:block;font-family:var(--latin);font-style:italic;font-weight:400;letter-spacing:.18em;font-size:10px;color:var(--gold-soft)}
+.nav-links{display:flex;gap:clamp(14px,2.4vw,30px);font-family:var(--goth);font-size:12px;letter-spacing:.22em;color:var(--mist)}
+.nav-links a{position:relative;padding:4px 0;transition:color .3s}
+.nav-links a::after{content:"";position:absolute;left:0;bottom:0;height:1px;width:100%;background:var(--gold);transform:scaleX(0);transform-origin:right;transition:transform .4s var(--ease)}
+.nav-links a:hover{color:var(--snow)}
+.nav-links a:hover::after{transform:scaleX(1);transform-origin:left}
+@media(max-width:760px){.nav-links{display:none}}
+
+/* ── ヒーロー ─────────────────── */
+.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:stretch;overflow:hidden;background:
+  radial-gradient(120% 90% at 78% 12%,#25344b 0%,var(--indigo) 42%,var(--ink) 100%)}
+#snow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero-vignette{position:absolute;inset:0;background:radial-gradient(90% 70% at 50% 105%,rgba(16,22,31,.9),transparent 60%);pointer-events:none}
+.hero-inner{position:relative;z-index:2;width:100%;max-width:1200px;margin:0 auto;padding:120px clamp(22px,5vw,56px) 64px;display:flex;flex-direction:column}
+.hero-est{font-family:var(--latin);font-style:italic;letter-spacing:.3em;font-size:clamp(10px,1.3vw,13px);color:var(--gold-soft);opacity:0;animation:rise 1.4s var(--ease) .4s forwards}
+.hero-title{
+  writing-mode:vertical-rl;text-orientation:mixed;
+  margin-left:auto;margin-top:clamp(20px,4vh,44px);
+  font-size:clamp(34px,6.2vw,68px);font-weight:500;line-height:1.72;letter-spacing:.24em;
+  text-shadow:0 2px 30px rgba(0,0,0,.35);
+  height:min(66vh,620px);
+}
+.hero-title span{display:inline-block;opacity:0;transform:translateY(26px);animation:rise 1.6s var(--ease) forwards}
+.hero-title span:nth-child(1){animation-delay:.7s}
+.hero-title span:nth-child(2){animation-delay:1.15s}
+.hero-name{margin-top:auto;opacity:0;animation:rise 1.6s var(--ease) 1.7s forwards}
+.hero-kanji{font-size:clamp(26px,3.4vw,38px);font-weight:600;letter-spacing:.42em}
+.hero-kanji .kamon{display:inline-block;vertical-align:-4px;margin-right:16px;color:var(--gold)}
+.hero-sub{display:block;margin-top:10px;font-family:var(--goth);font-weight:300;font-size:clamp(11px,1.4vw,13px);letter-spacing:.3em;color:var(--mist)}
+.hero-rule{width:64px;height:1px;background:var(--gold);margin:18px 0 0;transform:scaleX(0);transform-origin:left;animation:ruleIn 1.2s var(--ease) 2.1s forwards}
+.scroll-cue{position:absolute;right:clamp(20px,4vw,46px);bottom:34px;z-index:3;font-family:var(--goth);font-size:10px;letter-spacing:.4em;color:var(--mist);writing-mode:vertical-rl;display:flex;align-items:center;gap:12px;opacity:0;animation:rise 1.4s var(--ease) 2.4s forwards}
+.scroll-cue::after{content:"";width:1px;height:64px;background:linear-gradient(var(--gold),transparent);animation:drip 2.6s ease-in-out infinite}
+@keyframes rise{to{opacity:1;transform:none}}
+@keyframes ruleIn{to{transform:scaleX(1)}}
+@keyframes drip{0%{transform:scaleY(0);transform-origin:top}55%{transform:scaleY(1);transform-origin:top}56%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+@media(max-width:640px){.hero-title{height:56vh;margin-right:6px}}
+
+/* ── セクション共通 ─────────────────── */
+.sec{position:relative;padding:clamp(90px,13vh,150px) clamp(22px,5vw,56px)}
+section[id]{scroll-margin-top:70px}
+.sec.dark{background:var(--indigo);color:var(--snow)}
+.sec.darkest{background:var(--ink);color:var(--snow)}
+.sec.light{background:var(--kinari);color:var(--sumi)}
+.wrap{position:relative;max-width:1060px;margin:0 auto}
+.wrap.narrow{max-width:820px}
+.eyebrow{display:flex;align-items:center;gap:14px;font-family:var(--goth);font-size:11.5px;letter-spacing:.44em;color:var(--gold);margin-bottom:26px}
+.eyebrow::before{content:"";width:44px;height:1px;background:var(--gold)}
+.eyebrow b{font-family:var(--serif);font-weight:600;font-size:14px;letter-spacing:.3em}
+.h2{font-size:clamp(26px,4vw,40px);font-weight:500;line-height:1.9;letter-spacing:.14em;margin-bottom:clamp(28px,4vh,44px)}
+.h2 .accent{color:var(--gold-soft)}
+.light .h2 .accent{color:#8a6c2f}
+.lead{max-width:46em;color:var(--mist);font-size:15px}
+.light .lead{color:var(--sumi-soft)}
+.lead+.lead{margin-top:1.4em}
+.hint{font-family:var(--goth);font-weight:300;font-size:11.5px;letter-spacing:.16em;color:var(--mist)}
+.light .hint{color:#8a8f97}
+
+/* reveal */
+[data-reveal]{opacity:0;transform:translateY(26px);transition:opacity 1.1s var(--ease),transform 1.1s var(--ease)}
+[data-reveal].is-in{opacity:1;transform:none}
+
+/* ── 序 ─────────────────── */
+.prologue-grid{display:grid;grid-template-columns:auto 1fr;gap:clamp(30px,6vw,80px);align-items:start}
+.prologue-vert{writing-mode:vertical-rl;font-size:clamp(20px,2.6vw,28px);font-weight:500;letter-spacing:.3em;line-height:2.2;height:clamp(280px,40vh,420px);color:var(--sumi);border-left:1px solid var(--line-l);padding-left:clamp(16px,3vw,34px)}
+.prologue-vert em{font-style:normal;color:#8a6c2f}
+@media(max-width:760px){.prologue-grid{grid-template-columns:1fr}.prologue-vert{writing-mode:horizontal-tb;height:auto;border-left:none;border-top:1px solid var(--line-l);padding:22px 0 0}}
+.snow-quote{margin-top:44px;padding:26px 30px;border:1px solid var(--line-l);position:relative;font-size:14px;color:var(--sumi-soft);max-width:560px}
+.snow-quote::before{content:"雪";position:absolute;top:-16px;left:22px;background:var(--kinari);padding:0 10px;color:#8a6c2f;font-size:15px;letter-spacing:.3em}
+
+/* ── 沿革・年表 ─────────────────── */
+.timeline{position:relative;margin-top:clamp(40px,6vh,70px)}
+.timeline::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:1px;background:var(--line-d)}
+.tl-spine{position:absolute;left:50%;top:0;width:1px;height:100%;background:linear-gradient(var(--gold-soft),var(--gold));transform:scaleY(0);transform-origin:top}
+.tl-item{position:relative;width:50%;padding:0 clamp(30px,4.5vw,56px) clamp(44px,6vh,64px)}
+.tl-item:nth-child(odd){left:0;text-align:right}
+.tl-item:nth-child(even){left:50%}
+.tl-item::before{content:"";position:absolute;top:14px;width:9px;height:9px;background:var(--indigo);border:1px solid var(--gold);transform:rotate(45deg)}
+.tl-item:nth-child(odd)::before{right:-5px}
+.tl-item:nth-child(even)::before{left:-4px}
+.tl-year{font-family:var(--latin);font-size:clamp(22px,2.6vw,30px);font-weight:600;letter-spacing:.1em;color:var(--gold-soft);line-height:1.3}
+.tl-year small{font-family:var(--goth);font-weight:300;font-size:11px;letter-spacing:.26em;color:var(--mist);display:block;margin-top:2px}
+.tl-t{font-size:16.5px;font-weight:600;letter-spacing:.12em;margin:10px 0 6px}
+.tl-d{font-family:var(--goth);font-weight:300;font-size:12.5px;line-height:1.95;color:var(--mist)}
+.tl-item.is-sakai .tl-t{color:var(--gold-soft)}
+.tl-item.is-sakai::before{background:var(--gold)}
+@media(max-width:720px){
+  .timeline::before,.tl-spine{left:8px}
+  .tl-item{width:100%;left:0!important;text-align:left!important;padding:0 0 40px 34px}
+  .tl-item::before{left:4px!important;right:auto!important}
+}
+
+/* ── 織物・タブ ─────────────────── */
+.fabric-grid{display:grid;grid-template-columns:280px 1fr;gap:clamp(26px,4vw,54px);margin-top:10px}
+.fabric-tabs{display:flex;flex-direction:column;border-left:1px solid var(--line-l)}
+.fabric-tab{appearance:none;background:none;border:none;border-left:2px solid transparent;margin-left:-1px;cursor:pointer;text-align:left;padding:18px 22px;font-family:var(--serif);color:var(--sumi-soft);transition:color .35s,border-color .35s,background .35s}
+.fabric-tab .ft-name{display:block;font-size:18px;font-weight:600;letter-spacing:.2em}
+.fabric-tab .ft-badge{display:block;margin-top:4px;font-family:var(--goth);font-weight:300;font-size:10.5px;letter-spacing:.18em;color:#9a9e93}
+.fabric-tab:hover{color:var(--sumi)}
+.fabric-tab.is-active{color:var(--sumi);border-left-color:var(--gold);background:linear-gradient(90deg,rgba(194,162,95,.10),transparent)}
+.fabric-tab.is-active .ft-badge{color:#8a6c2f}
+.fabric-panel{position:relative;min-height:420px}
+.fabric-card{position:absolute;inset:0;opacity:0;visibility:hidden;transform:translateY(14px);transition:opacity .7s var(--ease),transform .7s var(--ease),visibility 0s .7s}
+.fabric-card.is-active{position:relative;opacity:1;visibility:visible;transform:none;transition:opacity .7s var(--ease) .1s,transform .7s var(--ease) .1s}
+.fc-head{display:flex;align-items:baseline;gap:18px;flex-wrap:wrap;border-bottom:1px solid var(--line-l);padding-bottom:16px;margin-bottom:22px}
+.fc-name{font-size:clamp(24px,3vw,32px);font-weight:600;letter-spacing:.2em}
+.fc-yomi{font-family:var(--latin);font-style:italic;font-size:13px;letter-spacing:.14em;color:#8a6c2f}
+.fc-cred{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.badge{font-family:var(--goth);font-size:10.5px;letter-spacing:.14em;padding:5px 12px;border:1px solid rgba(138,108,47,.5);color:#8a6c2f;white-space:nowrap}
+.badge.unesco{background:#8a6c2f;color:var(--kinari);border-color:#8a6c2f}
+.fc-body{font-size:14.5px;color:var(--sumi-soft);max-width:44em}
+.fc-body strong{color:var(--sumi);font-weight:600}
+.fc-specs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:var(--line-l);border:1px solid var(--line-l);margin-top:26px}
+.fc-spec{background:var(--kinari);padding:14px 16px}
+.fc-spec dt{font-family:var(--goth);font-size:10.5px;letter-spacing:.26em;color:#9a9e93;margin-bottom:4px}
+.fc-spec dd{font-size:13.5px;letter-spacing:.08em;color:var(--sumi)}
+@media(max-width:820px){
+  .fabric-grid{grid-template-columns:1fr}
+  .fabric-tabs{flex-direction:row;overflow-x:auto;border-left:none;border-bottom:1px solid var(--line-l);scrollbar-width:none}
+  .fabric-tabs::-webkit-scrollbar{display:none}
+  .fabric-tab{border-left:none;border-bottom:2px solid transparent;margin:0 0 -1px;padding:12px 16px;white-space:nowrap}
+  .fabric-tab.is-active{border-bottom-color:var(--gold);background:none}
+  .fabric-panel{min-height:0}
+}
+
+/* ── 織元 ─────────────────── */
+.craft-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(22px,3.5vw,44px);margin-top:14px}
+.craft-item{border-top:1px solid var(--line-d);padding-top:22px}
+.craft-item h3{font-size:17.5px;font-weight:600;letter-spacing:.16em;margin-bottom:10px;color:var(--gold-soft)}
+.craft-item p{font-family:var(--goth);font-weight:300;font-size:13px;line-height:2.05;color:var(--mist)}
+@media(max-width:680px){.craft-grid{grid-template-columns:1fr}}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line-d);border:1px solid var(--line-d);margin:clamp(48px,7vh,72px) 0 0}
+.stat{background:var(--indigo);padding:clamp(22px,3vw,34px) 14px;text-align:center}
+.stat .num{font-family:var(--latin);font-size:clamp(30px,4.4vw,48px);font-weight:600;color:var(--gold-soft);line-height:1.1}
+.stat .num i{font-style:normal;font-family:var(--serif);font-size:.42em;margin-left:3px;color:var(--snow)}
+.stat .lbl{margin-top:8px;font-family:var(--goth);font-weight:300;font-size:11px;letter-spacing:.26em;color:var(--mist)}
+@media(max-width:680px){.stats{grid-template-columns:repeat(2,1fr)}}
+.press{margin-top:clamp(44px,6vh,64px);border:1px solid var(--line-d);padding:26px clamp(20px,3vw,34px)}
+.press h4{font-family:var(--goth);font-weight:400;font-size:11px;letter-spacing:.4em;color:var(--gold);margin-bottom:16px}
+.press ul{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px 28px}
+.press li{font-family:var(--goth);font-weight:300;font-size:12.5px;letter-spacing:.1em;color:var(--mist);padding-left:16px;position:relative}
+.press li::before{content:"─";position:absolute;left:0;color:var(--gold)}
+
+/* ── 価値・流通の糸 ─────────────────── */
+.route-note{font-family:var(--goth);font-weight:300;font-size:12px;letter-spacing:.2em;color:#8a6c2f;margin-bottom:34px}
+.route{border:1px solid var(--line-l);background:rgba(255,255,255,.35);padding:clamp(26px,4vw,46px) clamp(18px,3.5vw,44px);margin-bottom:26px}
+.route-title{display:flex;align-items:baseline;gap:14px;margin-bottom:30px}
+.route-title h3{font-size:18px;font-weight:600;letter-spacing:.22em}
+.route-title span{font-family:var(--goth);font-weight:300;font-size:11px;letter-spacing:.2em;color:#9a9e93}
+.route-flow{display:flex;align-items:flex-start}
+.rnode{flex:0 0 auto;width:118px;text-align:center}
+.rnode .rbox{border:1px solid var(--line-l);background:var(--kinari);padding:16px 6px;font-size:14px;font-weight:600;letter-spacing:.14em;position:relative}
+.rnode .rbox small{display:block;font-family:var(--goth);font-weight:300;font-size:10px;letter-spacing:.16em;color:#9a9e93;margin-top:3px}
+.rnode .chip{margin-top:12px;display:inline-block;font-family:var(--goth);font-size:11.5px;letter-spacing:.1em;padding:4px 10px;border:1px solid var(--line-l);color:var(--sumi-soft);background:var(--kinari);opacity:0;transform:translateY(8px)}
+.rnode .chip.up{color:#8E3B2F;border-color:rgba(142,59,47,.4)}
+.rlink{flex:1 1 auto;height:1px;margin-top:28px;position:relative;min-width:26px}
+.rlink .thread{position:absolute;inset:0;background:repeating-linear-gradient(90deg,#9a9e93 0 6px,transparent 6px 11px);transform:scaleX(0);transform-origin:left}
+.route.gold-route{border-color:rgba(194,162,95,.6);background:linear-gradient(120deg,rgba(194,162,95,.10),rgba(255,255,255,.4))}
+.gold-route .rlink .thread{background:linear-gradient(90deg,var(--gold),var(--gold-soft));height:2px;top:-1px;box-shadow:0 0 12px rgba(194,162,95,.5)}
+.gold-route .rnode .rbox{border-color:rgba(194,162,95,.55)}
+.price-final{font-family:var(--serif)!important;font-size:15px!important;font-weight:600;color:#8a6c2f!important;border-color:rgba(138,108,47,.6)!important;background:rgba(194,162,95,.12)!important}
+.stamp{position:absolute;top:-14px;right:-14px;width:44px;height:44px;border:1.5px solid var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;letter-spacing:0;color:#8a6c2f;background:var(--kinari);transform:scale(0) rotate(-20deg);font-weight:600}
+.route.play .thread{animation:threadX 1.1s var(--ease) forwards}
+.route.play .rlink:nth-of-type(2) .thread{animation-delay:.15s}
+.route.play .rlink:nth-of-type(4) .thread{animation-delay:.95s}
+.route.play .rlink:nth-of-type(6) .thread{animation-delay:1.75s}
+.route.play .chip{animation:chipIn .7s var(--ease) forwards}
+.route.play .rnode:nth-of-type(1) .chip{animation-delay:.1s}
+.route.play .rnode:nth-of-type(3) .chip{animation-delay:1.0s}
+.route.play .rnode:nth-of-type(5) .chip{animation-delay:1.8s}
+.route.play .rnode:nth-of-type(7) .chip{animation-delay:2.85s}
+.gold-route.play .rlink .thread{animation:threadX .9s var(--ease) .2s forwards}
+.gold-route.play .rnode:nth-of-type(3) .chip{animation-delay:.9s}
+.gold-route.play .stamp{animation:stampIn .6s cubic-bezier(.34,1.56,.5,1) 1.2s forwards}
+@keyframes threadX{to{transform:scaleX(1)}}
+@keyframes chipIn{to{opacity:1;transform:none}}
+@keyframes stampIn{to{transform:scale(1) rotate(-8deg)}}
+@media(max-width:760px){
+  .route-flow{flex-direction:column;align-items:center}
+  .rnode{width:min(300px,100%)}
+  .rlink{width:1px;min-width:0;height:44px;margin:8px 0}
+  .rlink .thread{background:repeating-linear-gradient(180deg,#9a9e93 0 6px,transparent 6px 11px);transform:scaleY(0);transform-origin:top;width:1px}
+  .gold-route .rlink .thread{background:linear-gradient(180deg,var(--gold),var(--gold-soft));width:2px;left:-1px}
+  .route.play .thread{animation-name:threadY}
+  .gold-route.play .rlink .thread{animation-name:threadY}
+  @keyframes threadY{to{transform:scaleY(1)}}
+  .plain-truth{flex-direction:column}
+  .plain-truth .mark{writing-mode:horizontal-tb;border-right:none;border-bottom:1px solid var(--line-d);padding:0 0 10px}
+}
+.cost-note{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:34px;padding-top:24px;border-top:1px solid var(--line-l);font-family:var(--goth);font-weight:300;font-size:12.5px;letter-spacing:.12em;color:var(--sumi-soft)}
+.cost-note b{color:var(--sumi);font-weight:500}
+
+/* ── ご案内 ─────────────────── */
+.offer-note{max-width:44em;margin-bottom:clamp(40px,6vh,60px)}
+.offer-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(18px,2.6vw,28px)}
+.offer{position:relative;border:1px solid var(--line-d);background:linear-gradient(160deg,rgba(255,255,255,.03),transparent 55%);padding:clamp(26px,3.4vw,40px);display:flex;flex-direction:column;transition:transform .5s var(--ease),border-color .5s var(--ease),box-shadow .5s var(--ease)}
+.offer:hover{transform:translateY(-4px);border-color:rgba(194,162,95,.55);box-shadow:0 24px 50px -30px rgba(0,0,0,.6)}
+.offer.featured{grid-column:1/-1;border-color:rgba(194,162,95,.65);background:linear-gradient(130deg,rgba(194,162,95,.12),rgba(255,255,255,.02) 55%)}
+.offer-tag{position:absolute;top:-1px;left:clamp(26px,3.4vw,40px);transform:translateY(-50%);background:var(--gold);color:var(--ink);font-family:var(--goth);font-weight:500;font-size:10.5px;letter-spacing:.3em;padding:5px 14px 5px 17px}
+.offer h3{font-size:clamp(20px,2.6vw,26px);font-weight:600;letter-spacing:.18em;margin-bottom:6px}
+.offer .kana{font-family:var(--goth);font-weight:300;font-size:11px;letter-spacing:.3em;color:var(--mist);margin-bottom:18px}
+.offer p{font-family:var(--goth);font-weight:300;font-size:13px;line-height:2.05;color:var(--mist)}
+.offer .price{margin-top:auto;padding-top:24px;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.offer .price .yen{font-family:var(--serif);font-size:clamp(28px,3.6vw,40px);font-weight:600;color:var(--gold-soft);letter-spacing:.06em;line-height:1}
+.offer .price .yen.range{font-size:clamp(21px,2.8vw,30px)}
+.offer .price .zei{font-family:var(--goth);font-weight:300;font-size:11px;letter-spacing:.2em;color:var(--mist)}
+.offer .market{margin-top:10px;font-family:var(--goth);font-size:12px;letter-spacing:.12em;color:var(--mist)}
+.offer .market s{color:#b8827a;text-decoration-color:rgba(184,130,122,.7)}
+.offer .market b{color:var(--gold-soft);font-weight:500}
+.genji{display:flex;gap:22px;margin:8px 0 18px;color:var(--gold)}
+.genji svg{width:34px;height:44px;overflow:visible}
+.genji path{stroke:currentColor;stroke-width:3.4;fill:none;stroke-linecap:butt}
+.offer ul.pts{list-style:none;margin:14px 0 4px;font-family:var(--goth);font-weight:300;font-size:12.5px;line-height:2.1;color:var(--mist)}
+.offer ul.pts li{padding-left:16px;position:relative}
+.offer ul.pts li::before{content:"・";position:absolute;left:0;color:var(--gold)}
+@media(max-width:720px){.offer-grid{grid-template-columns:1fr}}
+.plain-truth{margin-top:clamp(40px,6vh,58px);border:1px solid var(--line-d);padding:26px clamp(20px,3.4vw,36px);display:flex;gap:22px;align-items:flex-start}
+.plain-truth .mark{flex:0 0 auto;writing-mode:vertical-rl;font-size:13px;letter-spacing:.4em;color:var(--gold-soft);border-right:1px solid var(--line-d);padding-right:16px}
+.plain-truth p{font-family:var(--goth);font-weight:300;font-size:13px;line-height:2.1;color:var(--mist)}
+.plain-truth b{color:var(--snow);font-weight:500}
+
+/* ── 結び ─────────────────── */
+.closing{text-align:center}
+.closing .h2{margin-bottom:24px}
+.closing .lead{margin:0 auto}
+.closing-seal{margin:clamp(40px,6vh,60px) auto 0;width:1px;height:70px;background:linear-gradient(transparent,var(--gold))}
+.closing-name{margin-top:26px;font-size:20px;font-weight:600;letter-spacing:.5em;padding-left:.5em}
+.closing-addr{margin-top:10px;font-family:var(--goth);font-weight:300;font-size:11.5px;letter-spacing:.24em;color:var(--mist)}
+
+footer{background:var(--ink);border-top:1px solid var(--line-d);padding:34px clamp(22px,5vw,56px);display:flex;flex-wrap:wrap;gap:14px 30px;align-items:center;justify-content:space-between}
+footer .f-brand{letter-spacing:.34em;font-weight:600;font-size:13px}
+footer .f-note{font-family:var(--goth);font-weight:300;font-size:10.5px;letter-spacing:.14em;color:var(--mist)}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001s!important;animation-delay:0s!important;transition-duration:.001s!important}
+  html{scroll-behavior:auto}
+  [data-reveal]{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<div class="thread-rail" aria-hidden="true"><i id="railFill"></i></div>
+
+<nav class="nav" id="nav">
+  <a class="nav-brand" href="#top">酒井織物<small>SAKAI ORIMONO — EST. 1933</small></a>
+  <div class="nav-links">
+    <a href="#yurai">由来</a><a href="#enkaku">沿革</a><a href="#orimono">織物</a><a href="#orimoto">織元</a><a href="#kachi">価値</a><a href="#goannai">ご案内</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <canvas id="snow" aria-hidden="true"></canvas>
+  <div class="hero-vignette" aria-hidden="true"></div>
+  <div class="hero-inner">
+    <p class="hero-est">SHIOZAWA, MINAMIUONUMA — SNOW COUNTRY TEXTILES</p>
+    <h1 class="hero-title"><span>雪国が織る、</span><span>千二百年の絹。</span></h1>
+    <div class="hero-name">
+      <div class="hero-kanji"><span class="kamon">◆</span>酒井織物</div>
+      <span class="hero-sub">本場塩沢 絣織元 ─ 創業一九三三年　新潟県南魚沼市塩沢</span>
+      <div class="hero-rule"></div>
+    </div>
+  </div>
+  <div class="scroll-cue">たどる</div>
+</header>
+
+<!-- 壱 由来 -->
+<section class="sec light tex-kasuri" id="yurai">
+  <div class="wrap">
+    <div class="eyebrow" data-reveal><b>壱</b>由来 ─ 正倉院にはじまる</div>
+    <h2 class="h2" data-reveal>奈良の正倉院に、<br>塩沢の布は眠っている。</h2>
+    <div class="prologue-grid">
+      <div class="prologue-vert" data-reveal>豪雪が閉ざす長い冬、<br>機音だけが、<em>灯</em>であった。</div>
+      <div>
+        <p class="lead" data-reveal>新潟県南魚沼市塩沢。日本有数の豪雪地帯であるこの土地では、雪に閉ざされる長い冬のあいだ、古くから機織りが営まれてきました。約千二百年前にこの地で織られた麻布は、いまも奈良・正倉院に保存されています。それが、のちに「越後上布」と呼ばれる布の姿です。</p>
+        <p class="lead" data-reveal>平安時代の法令集『延喜式』（九二七年）にも「越後の織物」は記され、その品質はすでに都で知られていました。雪解けの清らかな水、糸が切れにくい冬の湿潤な空気──織物のために誂えたような風土が、この産地を千年以上も育ててきたのです。</p>
+        <p class="lead" data-reveal>江戸時代、その麻織りの技を絹に移して生まれたのが「塩沢紬」。以来この地の絹は、結城紬・大島紬と並び<strong style="color:var(--sumi);font-weight:600">日本三大紬</strong>のひとつに数えられるまでになりました。</p>
+        <div class="snow-quote" data-reveal>織り上げた麻布を雪原に広げ、春の陽に晒して白く清める「雪晒し」。川端康成が『雪国』に書きとめた、この土地ならではの仕上げの風景です。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 弐 沿革 -->
+<section class="sec dark tex-weave" id="enkaku">
+  <div class="wrap">
+    <div class="eyebrow" data-reveal><b>弐</b>沿革 ─ 千二百年と九十年</div>
+    <h2 class="h2" data-reveal>産地の千二百年の上に、<br>酒井織物の<span class="accent">九十余年</span>がある。</h2>
+    <div class="timeline" id="timeline">
+      <div class="tl-spine" id="tlSpine"></div>
+      <div class="tl-item" data-reveal>
+        <div class="tl-year">奈良時代<small>約1,200年前</small></div>
+        <div class="tl-t">塩沢の麻布、正倉院へ</div>
+        <div class="tl-d">この地で織られた麻布が奈良・正倉院に納められ、現存する。越後上布の源流。</div>
+      </div>
+      <div class="tl-item" data-reveal>
+        <div class="tl-year">927<small>平安・延喜式</small></div>
+        <div class="tl-t">「越後の織物」都に知られる</div>
+        <div class="tl-d">官制の細則『延喜式』に越後の織物が記され、品質の良さが評価されていた。</div>
+      </div>
+      <div class="tl-item" data-reveal>
+        <div class="tl-year">寛文年間<small>1661–72</small></div>
+        <div class="tl-t">絹縮（本塩沢の源流）誕生と伝わる</div>
+        <div class="tl-d">堀次郎将俊が強撚糸を用いた「シボ」のある織物を考案したと伝えられる。江戸期の記録にも絹縮の名が残る。</div>
+      </div>
+      <div class="tl-item" data-reveal>
+        <div class="tl-year">江戸中期<small></small></div>
+        <div class="tl-t">麻の技を絹へ。「塩沢紬」誕生</div>
+        <div class="tl-d">越後上布の絣技術を絹織物に取り入れ、塩沢紬が織り始められる。</div>
+      </div>
+      <div class="tl-item is-sakai" data-reveal>
+        <div class="tl-year">1933<small>昭和8年</small></div>
+        <div class="tl-t">初代・酒井文二、酒井織物を創業</div>
+        <div class="tl-d">塩沢の地に機屋を興す。以来九十余年、本場塩沢絣の織元として一筋。</div>
+      </div>
+      <div class="tl-item is-sakai" data-reveal>
+        <div class="tl-year">戦時中<small>昭和10年代</small></div>
+        <div class="tl-t">国の「技術保存指定工場」に</div>
+        <div class="tl-d">多くの織元が廃業・転業するなか、国より指定を受けて伝統織物技術を守り抜き、戦後の復興にも寄与した。</div>
+      </div>
+      <div class="tl-item" data-reveal>
+        <div class="tl-year">1955<small>昭和30年</small></div>
+        <div class="tl-t">越後上布、重要無形文化財に</div>
+        <div class="tl-d">産地の麻織りの技術が、国の重要無形文化財の指定を受ける。</div>
+      </div>
+      <div class="tl-item is-sakai" data-reveal>
+        <div class="tl-year">1972<small>昭和47年</small></div>
+        <div class="tl-t">二代目・酒井武、法人を設立</div>
+        <div class="tl-d">酒井織物有限会社に。伝統工芸産業の振興と後進の指導に尽くし、数々の表彰を受ける。</div>
+      </div>
+      <div class="tl-item" data-reveal>
+        <div class="tl-year">1975・76<small>昭和50・51年</small></div>
+        <div class="tl-t">塩沢紬・本塩沢、国の伝統的工芸品に</div>
+        <div class="tl-d">産地を代表するふたつの絹織物が、相次いで国の伝統的工芸品指定を受ける。</div>
+      </div>
+      <div class="tl-item" data-reveal>
+        <div class="tl-year">2009<small>平成21年</small></div>
+        <div class="tl-t">越後上布、ユネスコ無形文化遺産に</div>
+        <div class="tl-d">「小千谷縮・越後上布」の技術として、ユネスコ無形文化遺産に登録される。</div>
+      </div>
+      <div class="tl-item is-sakai" data-reveal>
+        <div class="tl-year">現在<small>令和</small></div>
+        <div class="tl-t">経済産業大臣賞、そして次代へ</div>
+        <div class="tl-d">全国伝統的工芸品公募展で経済産業大臣賞を受賞。『美しいキモノ』誌や新潟日報「技を継ぐ」にも取り上げられ、いまも手仕事の織りを続けている。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 参 織物 -->
+<section class="sec light tex-kasuri" id="orimono">
+  <div class="wrap">
+    <div class="eyebrow" data-reveal><b>参</b>織物 ─ 塩沢の四姉妹</div>
+    <h2 class="h2" data-reveal>「塩沢」と総称される、<br>四つの織物。</h2>
+    <p class="lead" data-reveal style="margin-bottom:40px">同じ雪国に生まれながら、糸も、風合いも、まとう季節も異なります。名前を選んで、それぞれの顔をご覧ください。</p>
+    <div class="fabric-grid" data-reveal>
+      <div class="fabric-tabs" role="tablist" aria-label="塩沢の織物">
+        <button class="fabric-tab is-active" role="tab" aria-selected="true" data-tab="honshiozawa"><span class="ft-name">本塩沢</span><span class="ft-badge">伝統的工芸品（1976）─ 今回の主役</span></button>
+        <button class="fabric-tab" role="tab" aria-selected="false" data-tab="tsumugi"><span class="ft-name">塩沢紬</span><span class="ft-badge">伝統的工芸品（1975）・日本三大紬</span></button>
+        <button class="fabric-tab" role="tab" aria-selected="false" data-tab="jofu"><span class="ft-name">越後上布</span><span class="ft-badge">重要無形文化財・ユネスコ無形文化遺産</span></button>
+        <button class="fabric-tab" role="tab" aria-selected="false" data-tab="natsu"><span class="ft-name">夏塩沢</span><span class="ft-badge">盛夏の絹</span></button>
+      </div>
+      <div class="fabric-panel">
+        <article class="fabric-card is-active" id="tab-honshiozawa">
+          <div class="fc-head"><span class="fc-name">本塩沢</span><span class="fc-yomi">Hon-Shiozawa</span><span class="fc-cred"><span class="badge">国指定 伝統的工芸品 1976</span></span></div>
+          <div class="fc-body">
+            <p>「塩沢お召」の名で永く親しまれてきた、塩沢を代表する絹織物。経緯とも生糸を使い、緯糸には一メートルあたり千八百回もの強い撚りをかけます。織り上げてから湯もみをすると、撚りが戻ろうとする力で表面に細かな凹凸──<strong>「シボ」</strong>が立ち上がる。これが本塩沢のいのちです。</p>
+            <p style="margin-top:1em">シボがあるため生地が肌に貼りつかず、<strong>さらりとしたシャリ感</strong>のある着心地。シワになりにくく復元力も高いので、<strong>単衣の王様</strong>とも呼ばれます。暑い季節が長くなった今の気候にこそ、本領を発揮する布です。</p>
+          </div>
+          <dl class="fc-specs">
+            <div class="fc-spec"><dt>素材</dt><dd>絹一〇〇%（生糸）</dd></div>
+            <div class="fc-spec"><dt>風合い</dt><dd>シボ・シャリ感・さらり</dd></div>
+            <div class="fc-spec"><dt>向く仕立て</dt><dd>単衣に最適・袷も可</dd></div>
+            <div class="fc-spec"><dt>文様</dt><dd>十字絣・亀甲絣・無地</dd></div>
+          </dl>
+        </article>
+        <article class="fabric-card" id="tab-tsumugi">
+          <div class="fc-head"><span class="fc-name">塩沢紬</span><span class="fc-yomi">Shiozawa Tsumugi</span><span class="fc-cred"><span class="badge">国指定 伝統的工芸品 1975</span></span></div>
+          <div class="fc-body">
+            <p>経糸に生糸・玉糸、緯糸に<strong>真綿の手紡ぎ糸</strong>を用いる絹紬。真綿ならではのふっくらと温かな風合いに、蚊絣と呼ばれる極小の絣が上品に浮かびます。</p>
+            <p style="margin-top:1em">結城紬・大島紬と並んで<strong>日本三大紬</strong>に数えられる最高級紬でありながら、派手さを誇らない。着物に詳しい人ほどその凄みが分かる「通好み」の布として愛され、いまや生産数の少なさから<strong>「幻の紬」</strong>とも呼ばれます。</p>
+          </div>
+          <dl class="fc-specs">
+            <div class="fc-spec"><dt>素材</dt><dd>絹（生糸・玉糸・真綿手紡糸）</dd></div>
+            <div class="fc-spec"><dt>風合い</dt><dd>ふっくら・温か・薄手</dd></div>
+            <div class="fc-spec"><dt>格</dt><dd>日本三大紬</dd></div>
+            <div class="fc-spec"><dt>文様</dt><dd>蚊絣・十字絣・亀甲絣</dd></div>
+          </dl>
+        </article>
+        <article class="fabric-card" id="tab-jofu">
+          <div class="fc-head"><span class="fc-name">越後上布</span><span class="fc-yomi">Echigo Jofu</span><span class="fc-cred"><span class="badge">重要無形文化財 1955</span><span class="badge unesco">ユネスコ無形文化遺産 2009</span></span></div>
+          <div class="fc-body">
+            <p>すべての源流にして、最高峰の麻織物。<strong>麻がちがいます</strong>──原料は苧麻（ちょま）。その繊維を爪と指先だけで裂き、一本一本手で績（う）んで糸にするところから始まります。仕上げは雪原に布を広げる「雪晒し」。</p>
+            <p style="margin-top:1em">国の重要無形文化財であり、二〇〇九年には<strong>ユネスコ無形文化遺産</strong>に登録。一反で数百万から一千万円級ともいわれる、雲上の布です。塩沢の絹はすべて、この麻の技から生まれました。</p>
+          </div>
+          <dl class="fc-specs">
+            <div class="fc-spec"><dt>素材</dt><dd>麻（苧麻の手績み糸）</dd></div>
+            <div class="fc-spec"><dt>風合い</dt><dd>軽く涼しく、肌に貼りつかない</dd></div>
+            <div class="fc-spec"><dt>仕上げ</dt><dd>湯もみ・足踏み・雪晒し</dd></div>
+            <div class="fc-spec"><dt>位置づけ</dt><dd>産地の源流・最高峰</dd></div>
+          </dl>
+        </article>
+        <article class="fabric-card" id="tab-natsu">
+          <div class="fc-head"><span class="fc-name">夏塩沢</span><span class="fc-yomi">Natsu Shiozawa</span><span class="fc-cred"><span class="badge">盛夏向けの絹織物</span></span></div>
+          <div class="fc-body">
+            <p>「絹で夏物を」という願いから明治期に生まれた、産地でいちばん若い織物。越後上布の技を活かし、強撚糸で織り上げた生地は<strong>紗のように透けて</strong>、独特のシャリ感と涼感をまといます。</p>
+            <p style="margin-top:1em">盛夏のお出かけに、麻とはまた違う絹の光沢としなやかさを楽しめる一枚です。</p>
+          </div>
+          <dl class="fc-specs">
+            <div class="fc-spec"><dt>素材</dt><dd>絹（強撚糸）</dd></div>
+            <div class="fc-spec"><dt>風合い</dt><dd>透け感・シャリ感</dd></div>
+            <div class="fc-spec"><dt>季節</dt><dd>盛夏</dd></div>
+            <div class="fc-spec"><dt>特徴</dt><dd>上布の技を絹に応用</dd></div>
+          </dl>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 肆 織元 -->
+<section class="sec dark tex-weave" id="orimoto">
+  <div class="wrap">
+    <div class="eyebrow" data-reveal><b>肆</b>織元 ─ 酒井織物のしごと</div>
+    <h2 class="h2" data-reveal>効率の時代に、<br>あえて<span class="accent">手仕事</span>を貫く。</h2>
+    <p class="lead" data-reveal>一九三三年、初代・文二にはじまる本場塩沢絣の織元。最盛期には四十数軒を数えた塩沢の織元も、いまや残るはわずか数軒──産地全体の年間生産も千反あまりという希少な世界で、酒井織物は今日も機音を響かせています。</p>
+    <div class="craft-grid" style="margin-top:clamp(40px,6vh,60px)">
+      <div class="craft-item" data-reveal>
+        <h3>糸づくりから、一貫して</h3>
+        <p>生糸の精練にはじまり、撚糸、図案の設計、絣づくり、整経、そして織り。三十を超える工程の大半を自社の工房で、先端設備に頼らず手仕事で行います。素材の風合いを損なわないための、遠回りの選択です。</p>
+      </div>
+      <div class="craft-item" data-reveal>
+        <h3>酒を仕込む水で、絹を練る</h3>
+        <p>精練に使うのは、地下百メートルから汲み上げる魚沼の水。「日本酒も蕎麦も、綺麗な水でなければ駄目。織物も同じ」──酒どころの名水が、絹の艶を引き出します。</p>
+      </div>
+      <div class="craft-item" data-reveal>
+        <h3>糸で描く文様「絣」</h3>
+        <p>柄は染めるのでも刺すのでもなく、あらかじめ染め分けた経緯の絣糸を、織りながら一本一本手で合わせて浮かび上がらせます。ゆえに絣の布に裏表はありません。反物幅に三百六十もの絣を並べる「三百六十絣」は、織子泣かせと呼ばれる至難の技です。</p>
+      </div>
+      <div class="craft-item" data-reveal>
+        <h3>戦火にも、絶やさなかった</h3>
+        <p>戦時中、多くの織元が廃業するなか、国より技術保存指定工場の指定を受けて伝統の技を守り抜きました。その灯は九十余年、一度も消えていません。</p>
+      </div>
+    </div>
+    <div class="stats" data-reveal>
+      <div class="stat"><div class="num"><span data-count="1200">0</span><i>年</i></div><div class="lbl">産地の織物の歴史</div></div>
+      <div class="stat"><div class="num"><span data-count="93">0</span><i>年</i></div><div class="lbl">創業からの歳月</div></div>
+      <div class="stat"><div class="num"><span data-count="30">0</span><i>超</i></div><div class="lbl">一反にかかる工程</div></div>
+      <div class="stat"><div class="num"><span data-count="1260">0</span><i>本</i></div><div class="lbl">一反に張る経糸</div></div>
+    </div>
+    <div class="press" data-reveal>
+      <h4>受賞・掲載</h4>
+      <ul>
+        <li>全国伝統的工芸品公募展　経済産業大臣賞 受賞</li>
+        <li>『美しいキモノ』（婦人画報）2025年春号 掲載</li>
+        <li>新潟日報「技を継ぐ」（2025年11月）掲載</li>
+        <li>TeNYテレビ新潟「新潟一番」ほかテレビ出演</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 伍 価値 -->
+<section class="sec light tex-kasuri" id="kachi">
+  <div class="wrap">
+    <div class="eyebrow" data-reveal><b>伍</b>価値 ─ きものの値段のはなし</div>
+    <h2 class="h2" data-reveal>同じ一枚が、<br>店頭では<span class="accent">六十万円</span>を超えていく。</h2>
+    <p class="lead" data-reveal>織元にうかがった、きものの値段の仕組みです。織元が問屋におろす反物はおよそ十万円。そこにお仕立て約三万八千円、加工約一万円。けれど反物は、幾つもの問屋の手を経るごとに値を重ね、小売店に並ぶ頃には──。</p>
+    <div class="route-note" data-reveal>糸の流れを、目で追ってみてください。</div>
+
+    <div class="route" id="routeMarket" data-reveal>
+      <div class="route-title"><h3>一般の流通</h3><span>買い付け・中間流通を経る道すじ</span></div>
+      <div class="route-flow">
+        <div class="rnode"><div class="rbox">織元<small>反物のおろし値</small></div><span class="chip">約10万円</span></div>
+        <div class="rlink"><span class="thread"></span></div>
+        <div class="rnode"><div class="rbox">産地問屋<small>集約・買付</small></div><span class="chip up">＋利幅</span></div>
+        <div class="rlink"><span class="thread"></span></div>
+        <div class="rnode"><div class="rbox">消費地問屋<small>前売・卸</small></div><span class="chip up">＋利幅</span></div>
+        <div class="rlink"><span class="thread"></span></div>
+        <div class="rnode"><div class="rbox">小売店<small>店頭価格</small></div><span class="chip price-final">60〜80万円</span></div>
+      </div>
+    </div>
+
+    <div class="route gold-route" id="routeDirect" data-reveal>
+      <div class="route-title"><h3>今回のご縁</h3><span>織元から、直接に</span></div>
+      <div class="route-flow">
+        <div class="rnode"><div class="rbox">織元<small>酒井織物</small></div></div>
+        <div class="rlink"><span class="thread"></span></div>
+        <div class="rnode"><div class="rbox">あなた<small>お仕立てして</small><span class="stamp">直</span></div><span class="chip price-final">18万円（税別）</span></div>
+      </div>
+      <div class="cost-note">
+        <span>内訳のめやす：反物（問屋おろし値）<b>約10万円</b></span>
+        <span>お仕立て <b>約3.8万円</b></span>
+        <span>加工 <b>約1万円</b></span>
+        <span style="color:#8a6c2f">── 中間の利幅が、ありません。</span>
+      </div>
+    </div>
+    <p class="hint" data-reveal>※店頭価格は同格の品が一般流通で販売される際のめやすです。</p>
+  </div>
+</section>
+
+<!-- 陸 ご案内 -->
+<section class="sec darkest tex-weave" id="goannai">
+  <div class="wrap">
+    <div class="eyebrow" data-reveal><b>陸</b>ご案内 ─ 特別なおわけ</div>
+    <h2 class="h2" data-reveal>織元とのご縁により、<br>直接おわけできることになりました。</h2>
+    <p class="lead offer-note" data-reveal>問屋との取引を大切にしてきた織元から、このたび特別に。中間の流通を通さない、私的なご案内です。価格はいずれも税別、実物をご覧いただいたうえでお決めください。</p>
+    <div class="offer-grid">
+      <article class="offer featured" data-reveal>
+        <span class="offer-tag">おすすめ</span>
+        <h3>本塩沢のきもの</h3>
+        <div class="kana">ほんしおざわ ─ 絹一〇〇%・単衣の王様</div>
+        <p>酒井織物の本塩沢を、お仕立てして。強撚糸と湯もみが生む「シボ」のさらりとした肌ざわりは、袖を通せばすぐに分かります。シワになりにくく、暑い季節の長い今にこそふさわしい絹。永くお召しいただく一枚として、まずこちらをおすすめします。</p>
+        <ul class="pts">
+          <li>国指定伝統的工芸品「本塩沢」の織元による絹織物</li>
+          <li>単衣仕立てに最適。裾さばきが軽く、着姿が涼やか</li>
+          <li>店頭に並べば六十万円を超える格の品</li>
+        </ul>
+        <div class="price"><span class="yen">¥180,000</span><span class="zei">税別・お仕立て込みのめやす</span></div>
+        <div class="market">一般流通の店頭価格 <s>60〜80万円</s> 相当 → <b>織元直のこの価格</b></div>
+      </article>
+      <article class="offer" data-reveal>
+        <h3>絣文様の逸品</h3>
+        <div class="kana">かすり ─ 伝統的工芸品の証紙付き</div>
+        <p>十字絣・亀甲絣──糸で描く文様の品は、国の伝統的工芸品の証紙（伝統マーク）が付きます。絣を一本一本合わせて織る、産地の技の粋。柄ゆきにより価格が変わります。</p>
+        <div class="price"><span class="yen range">¥300,000〜600,000</span><span class="zei">税別・お仕立て込み</span></div>
+      </article>
+      <article class="offer" data-reveal>
+        <h3>源氏香文様のきもの</h3>
+        <div class="kana">げんじこう ─ 王朝の香遊びに由来する意匠</div>
+        <div class="genji" aria-hidden="true">
+          <svg viewBox="0 0 34 44"><path d="M2 6v36M10 6v36M18 6v36M26 6v36M34 6v36M2 6h8M18 6h16"/></svg>
+          <svg viewBox="0 0 34 44"><path d="M2 6v36M10 6v36M18 6v36M26 6v36M34 6v36M10 6h8M26 12h8"/></svg>
+          <svg viewBox="0 0 34 44"><path d="M2 6v36M10 6v36M18 6v36M26 6v36M34 6v36M2 6h16M26 6h8"/></svg>
+        </div>
+        <p>『源氏物語』五十四帖にちなむ香道の図を織り出した、格別に趣のある一枚がございます。文学の香りをまとう、通人の意匠。こちらは単衣仕立てで。</p>
+        <div class="price"><span class="yen">¥200,000</span><span class="zei">税別・単衣仕立てにて可能</span></div>
+      </article>
+      <article class="offer" data-reveal style="grid-column:1/-1">
+        <h3>小千谷縮も、ご用意できます</h3>
+        <div class="kana">おぢやちぢみ ─ 麻のかろやかな夏きもの</div>
+        <p>気軽に洗って夏を過ごせる麻織物・小千谷縮もご相談いただけます。ただ、永く手元に置いて育てていく一枚としては──やはり絹の本塩沢を、おすすめしたいのです。麻は涼のための布、絹は歳月のための布ですから。</p>
+        <div class="price"><span class="zei" style="font-size:13px">ご希望に応じて ─ お気軽にご相談ください</span></div>
+      </article>
+    </div>
+    <div class="plain-truth" data-reveal>
+      <span class="mark">柄のはなし</span>
+      <p>伝統的工芸品の指定は「絣織物であること」が要件のため、無地や縞のものには証紙が付きません。けれど<b>糸づくりも、精練の水も、織りの手も、まったく同じ</b>。柄の有無で値段は変わりますが、<b>着心地は変わらない</b>──これは織元自身の言葉です。予算と好みで、正直にお選びください。</p>
+    </div>
+  </div>
+</section>
+
+<!-- 結 -->
+<section class="sec dark closing">
+  <div class="wrap narrow">
+    <div class="eyebrow" style="justify-content:center" data-reveal><b>結</b>むすび</div>
+    <h2 class="h2" data-reveal>着るほどに、風合いを増す。<br>「塩沢」は、身にまとう伝統工芸です。</h2>
+    <p class="lead" data-reveal>千二百年の産地の記憶と、九十余年の織元の手仕事。その両方が織り込まれた一枚を、いちばん誠実なかたちでお届けできる機会です。ご興味をお持ちいただけましたら、どうぞお気軽にお声がけください。実物を手に取りながら、ご説明いたします。</p>
+    <div class="closing-seal" data-reveal></div>
+    <div class="closing-name" data-reveal>酒井織物</div>
+    <div class="closing-addr" data-reveal>本場塩沢 絣織元 ─ 創業一九三三年<br>新潟県南魚沼市塩沢</div>
+  </div>
+</section>
+
+<footer>
+  <div class="f-brand">酒井織物 ─ SAKAI ORIMONO</div>
+  <div class="f-note">本頁は酒井織物公式サイトおよび産地資料をもとに、私的なご案内として作成したものです。</div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ── 雪（ヒーロー） ── */
+  var cv = document.getElementById("snow");
+  if (cv && !reduced) {
+    var ctx = cv.getContext("2d"), flakes = [], W, H, running = true;
+    function size(){ W = cv.width = cv.offsetWidth; H = cv.height = cv.offsetHeight; }
+    function make(n){
+      flakes = [];
+      for (var i=0;i<n;i++){
+        flakes.push({ x:Math.random()*W, y:Math.random()*H,
+          r:.6+Math.random()*1.9, s:.25+Math.random()*.7,
+          a:.18+Math.random()*.5, ph:Math.random()*Math.PI*2, sw:.2+Math.random()*.6 });
+      }
+    }
+    function tick(){
+      if (running){
+        ctx.clearRect(0,0,W,H);
+        for (var i=0;i<flakes.length;i++){
+          var f = flakes[i];
+          f.y += f.s; f.ph += .008; f.x += Math.sin(f.ph)*f.sw*.4;
+          if (f.y > H+4){ f.y = -4; f.x = Math.random()*W; }
+          if (f.x > W+4) f.x = -4; if (f.x < -4) f.x = W+4;
+          ctx.globalAlpha = f.a;
+          ctx.fillStyle = "#F6F4EE";
+          ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, 6.2832); ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+      }
+      requestAnimationFrame(tick);
+    }
+    size(); make(Math.min(110, Math.floor(W/12))); tick();
+    window.addEventListener("resize", function(){ size(); make(Math.min(110, Math.floor(W/12))); });
+    /* ヒーローが画面外なら停止して負荷を抑える */
+    new IntersectionObserver(function(en){ running = en[0].isIntersecting; }).observe(cv);
+  }
+
+  /* ── ナビ背景・左端の糸 ── */
+  var nav = document.getElementById("nav"), rail = document.getElementById("railFill");
+  function onScroll(){
+    var y = window.scrollY || document.documentElement.scrollTop;
+    if (nav) nav.classList.toggle("is-scrolled", y > 40);
+    if (rail){
+      var max = document.documentElement.scrollHeight - window.innerHeight;
+      rail.style.height = (max > 0 ? (y/max)*100 : 0) + "%";
+    }
+    spine();
+  }
+  window.addEventListener("scroll", onScroll, {passive:true});
+
+  /* ── 年表の金糸（スクロールで伸びる） ── */
+  var tl = document.getElementById("timeline"), sp = document.getElementById("tlSpine");
+  function spine(){
+    if (!tl || !sp) return;
+    var r = tl.getBoundingClientRect(), vh = window.innerHeight;
+    var p = (vh*0.72 - r.top) / r.height;
+    p = Math.max(0, Math.min(1, p));
+    sp.style.transform = "scaleY(" + p + ")";
+  }
+
+  /* ── 出現アニメーション ── */
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if (e.isIntersecting){ e.target.classList.add("is-in"); io.unobserve(e.target); }
+    });
+  }, {threshold:.14, rootMargin:"0px 0px -6% 0px"});
+  document.querySelectorAll("[data-reveal]").forEach(function(el,i){
+    el.style.transitionDelay = (i % 4) * 70 + "ms";
+    io.observe(el);
+  });
+
+  /* ── 数のせり上がり ── */
+  var cio = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if (!e.isIntersecting) return;
+      cio.unobserve(e.target);
+      var el = e.target, to = parseInt(el.getAttribute("data-count"),10), t0 = null, dur = 1800;
+      if (reduced){ el.textContent = to.toLocaleString("ja-JP"); return; }
+      function step(t){
+        if (!t0) t0 = t;
+        var k = Math.min(1, (t - t0)/dur);
+        k = 1 - Math.pow(1-k, 3);
+        el.textContent = Math.round(to*k).toLocaleString("ja-JP");
+        if (k < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    });
+  }, {threshold:.6});
+  document.querySelectorAll("[data-count]").forEach(function(el){ cio.observe(el); });
+
+  /* ── 織物タブ ── */
+  var tabs = document.querySelectorAll(".fabric-tab");
+  tabs.forEach(function(btn){
+    btn.addEventListener("click", function(){
+      tabs.forEach(function(b){ b.classList.remove("is-active"); b.setAttribute("aria-selected","false"); });
+      btn.classList.add("is-active"); btn.setAttribute("aria-selected","true");
+      document.querySelectorAll(".fabric-card").forEach(function(c){ c.classList.remove("is-active"); });
+      var panel = document.getElementById("tab-" + btn.getAttribute("data-tab"));
+      if (panel) panel.classList.add("is-active");
+    });
+  });
+
+  /* ── 流通の糸を再生 ── */
+  var rio = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if (e.isIntersecting){ e.target.classList.add("play"); rio.unobserve(e.target); }
+    });
+  }, {threshold:.45});
+  ["routeMarket","routeDirect"].forEach(function(id){
+    var el = document.getElementById(id); if (el) rio.observe(el);
+  });
+
+  onScroll();
+})();
+</script>
+</body>
+</html>
